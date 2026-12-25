@@ -465,16 +465,9 @@ curl -s https://pypi.org/pypi/mcp-to-cli-kit/json | jq -r .info.version
 
 Follow semantic versioning: a new feature that keeps every existing consumer working is a minor release, a fix is a patch release. Consumers pin a minor range such as `mcp-to-cli-kit>=0.5.0,<0.6`.
 
-### Commit hooks
+### Private identifiers in commits
 
-Configs, test fixtures and captured output can carry private identifiers such as internal server URLs, account names or paths. `scripts/hooks` holds a pre-commit and a commit-msg hook that refuse a commit when a staged line or the commit message matches a private identifier. The identifiers live in a file outside the repository, because listing them here would publish the very strings the hooks exist to keep out. Set it up once per clone:
-
-```bash
-git config core.hooksPath scripts/hooks
-git config hooks.forbiddenPatternsFile ~/.config/git/forbidden-patterns.txt  # any path outside the repo
-```
-
-The file holds one extended regex per line, matched case-insensitively; blank lines and `#` comments are ignored. Until `hooks.forbiddenPatternsFile` points at a file with at least one pattern, both hooks refuse every commit and print how to fix it. The hooks check only the lines a commit adds.
+Configs, test fixtures and captured output can carry private identifiers such as internal server URLs, account names or paths. [forbidden-patterns-git-hook](https://github.com/fprochazka/forbidden-patterns-git-hook) can refuse commits that contain them.
 
 ## License
 
